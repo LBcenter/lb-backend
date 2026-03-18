@@ -1,0 +1,27 @@
+services:
+  # El servidor que procesa PHP
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lubricentro-app
+    volumes:
+      - .:/var/www
+    networks:
+      - lubricentro-network
+    ports:
+      - "8000:8000"
+
+  # El motor de base de datos
+  db:
+    image: mysql:8.0
+    container_name: lubricentro-db
+    environment:
+      MYSQL_DATABASE: lubricentro_db
+      MYSQL_ROOT_PASSWORD: root
+    networks:
+      - lubricentro-network
+
+networks:
+  lubricentro-network:
+    driver: bridge
