@@ -1,43 +1,49 @@
 <?php
 
-namespace App\Repositories;
+namespace App\Repositories\Eloquent;
 
 use App\Models\User;
+use App\Repositories\Eloquent\BaseRepository;
+use App\Repositories\Eloquent\UserRepositoryInterface;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Database\Eloquent\Collection;
 
-class UserRepository
+// 1. Extendemos del Padre (BaseRepository) e implementamos el contrato
+class UserRepository extends BaseRepository implements UserRepositoryInterface
 {
-    /**
-     * Crea un usuario en la base de datos.
-     */
-    public function create(array $data): User
+    public function __construct(User $model)
     {
-        return User::create([
-            'name'     => $data['name'],
-            'email'    => $data['email'],
-            'password' => Hash::make($data['password']),
-        ]);
+        // 2. Inyectamos el modelo User al constructor del padre
+        parent::__construct($model);
     }
 
     /**
-     * Busca un usuario.
+     * Sobrescribimos el create para incluir el Hash de la contraseña.
+     * Esto es como un @Override en Java.
+     */
+    public function create(array $data): User
+    {
+        $data['password'] = Hash::make($data['password']);
+        
+        // Llamamos al create del padre (BaseRepository)
+        return parent::create($data);
+    }
+
+    /**
+     * Este método es específico de usuarios, no está en el BaseRepository.
      */
     public function search(array $filters): Collection
     {
-        return User::query()
-            // Si viene 'id', busca por id exacto
+        return $this->model->query()
             ->when(isset($filters['id']), function ($query) use ($filters) {
                 $query->where('id', $filters['id']);
             })
-            // Si viene 'name', busca con LIKE (como en SQL)
             ->when(isset($filters['name']), function ($query) use ($filters) {
                 $query->where('name', 'like', '%' . $filters['name'] . '%');
             })
-            // Si viene 'email', busca por coincidencia exacta
             ->when(isset($filters['email']), function ($query) use ($filters) {
                 $query->where('email', $filters['email']);
             })
-            // Trae también los roles para no hacer otra consulta luego (Eager Loading)
             ->with('roles') 
             ->get();
     }
