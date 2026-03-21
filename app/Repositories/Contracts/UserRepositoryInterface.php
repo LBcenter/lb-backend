@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Repositories\Eloquent;
+namespace App\Repositories\Contracts;
 
 use Illuminate\Database\Eloquent\Collection;
 
@@ -16,4 +16,6 @@ interface UserRepositoryInterface extends BaseRepositoryInterface
      * En Java, esto sería como añadir métodos personalizados a tu JpaRepository.
      */
     public function search(array $filters): Collection;
+
+    public function create(array $details): \App\Models\User;
 }

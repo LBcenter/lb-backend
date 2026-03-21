@@ -1,10 +1,9 @@
 <?php
 
-namespace App\Repositories;
+namespace App\Repositories\Eloquent;
 
 use App\Models\Product;
-use App\Repositories\Eloquent\BaseRepository;
-use App\Repositories\Eloquent\ProductRepositoryInterface;
+use App\Repositories\Contracts\ProductRepositoryInterface;
 
 class ProductRepository extends BaseRepository implements ProductRepositoryInterface
 {

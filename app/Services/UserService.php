@@ -3,14 +3,14 @@
 namespace App\Services;
 
 use App\Models\User;
-use App\Repositories\Eloquent\UserRepository;
-use App\Repositories\RoleRepository;
+use App\Repositories\Contracts\UserRepositoryInterface;
+use App\Repositories\Contracts\RoleRepositoryInterface;
 
 class UserService
 {
     public function __construct(
-        private readonly UserRepository $userRepository,
-        private readonly RoleRepository $roleRepository
+        private readonly UserRepositoryInterface $userRepository,
+        private readonly RoleRepositoryInterface $roleRepository
     ) {}
 
     public function registerWorker(array $data, string $roleName): User

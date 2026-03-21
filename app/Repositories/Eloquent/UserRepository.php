@@ -3,8 +3,7 @@
 namespace App\Repositories\Eloquent;
 
 use App\Models\User;
-use App\Repositories\Eloquent\BaseRepository;
-use App\Repositories\Eloquent\UserRepositoryInterface;
+use App\Repositories\Contracts\UserRepositoryInterface;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Database\Eloquent\Collection;
 
@@ -26,7 +25,10 @@ class UserRepository extends BaseRepository implements UserRepositoryInterface
         $data['password'] = Hash::make($data['password']);
         
         // Llamamos al create del padre (BaseRepository)
-        return parent::create($data);
+        /** @var User $user */
+        $user = parent::create($data);
+
+        return $user;
     }
 
     /**

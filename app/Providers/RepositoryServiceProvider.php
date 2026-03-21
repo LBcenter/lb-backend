@@ -4,10 +4,12 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 // Importamos las interfaces e implementaciones
-use App\Repositories\Eloquent\ProductRepositoryInterface;
-use App\Repositories\ProductRepository;
-use App\Repositories\Eloquent\UserRepositoryInterface;
+use App\Repositories\Contracts\ProductRepositoryInterface;
+use App\Repositories\Eloquent\ProductRepository;
+use App\Repositories\Contracts\UserRepositoryInterface;
 use App\Repositories\Eloquent\UserRepository;
+use App\Repositories\Contracts\RoleRepositoryInterface;
+use App\Repositories\Eloquent\RoleRepository;
 
 class RepositoryServiceProvider extends ServiceProvider
 {
@@ -23,8 +25,9 @@ class RepositoryServiceProvider extends ServiceProvider
         // 2. Registramos el UserRepository (Lo que ya tienes hecho)
         $this->app->bind(UserRepositoryInterface::class, UserRepository::class);
 
-        // 3. AQUÍ irán los nuevos repositorios (Ej: ProductRepository)
+        // 3. Registramos los demás repositorios
         $this->app->bind(ProductRepositoryInterface::class, ProductRepository::class);
+        $this->app->bind(RoleRepositoryInterface::class, RoleRepository::class);
     }
 
     /**
